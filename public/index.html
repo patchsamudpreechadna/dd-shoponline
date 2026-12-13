@@ -182,7 +182,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
     <div class="d-flex align-items-center gap-3 flex-wrap">
       <span><i class="fa-solid fa-store me-1"></i> <span data-i18n="shop_status_label">สถานะร้าน:</span> <strong id="topShopOpenStatus">เปิดให้บริการ</strong></span>
       <span><i class="fa-solid fa-phone-volume me-1"></i> <span data-i18n="hotline_label">สายด่วนสินค้านอกรายการ:</span> <strong>089-658-0638</strong></span>
-      <span class="badge bg-light text-dark" id="supabaseStatusBadge"><i class="fa-solid fa-database text-success me-1"></i>กำลังเชื่อมต่อ Supabase...</span>
+      <span class="badge bg-light text-dark" id="sharedStoreStatus" role="status">กำลังโหลดข้อมูลหน้าร้าน…</span>
     </div>
     <div class="d-flex align-items-center gap-2">
       <span id="after22Banner" class="badge bg-warning text-dark d-none">
@@ -310,11 +310,6 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
           <span class="badge bg-warning text-dark ms-1" id="adminLockIndicator"><i class="fa-solid fa-lock"></i></span>
         </button>
       </li>
-      <li class="nav-item d-none" id="navItemArchitecture">
-        <button class="nav-link" data-tab="tabArchitecture" onclick="switchTab('tabArchitecture')">
-          <i class="fa-solid fa-code me-1"></i> Supabase SQL & คู่มือติดตั้ง
-        </button>
-      </li>
     </ul>
   </div>
 </header>
@@ -391,6 +386,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
 
   <!-- TAB 2: ตะกร้า & ชำระเงิน -->
   <section id="tabCart" class="tab-section d-none">
+    <div class="alert alert-info" role="note">ตะกร้านี้ใช้เลือกสินค้าเบื้องต้น ยังไม่รองรับการส่งคำสั่งซื้อหรือชำระเงินออนไลน์ กรุณาติดต่อร้านที่ <a href="tel:+66896580638" class="alert-link">089-658-0638</a></div>
     <div class="row g-4">
       <div class="col-lg-7">
         <div class="modern-card mb-4">
@@ -401,7 +397,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
           <div id="cartItemsContainer"></div>
         </div>
 
-        <div class="modern-card">
+        <div class="modern-card" hidden>
           <h5 class="fw-bold mb-3"><i class="fa-solid fa-map-location-dot text-info me-2"></i>ข้อมูลผู้รับและพิกัดจัดส่ง</h5>
           <div class="row g-3">
             <div class="col-md-6">
@@ -550,7 +546,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
           </div>
 
           <!-- เลือกวิธีชำระเงิน -->
-          <div class="mb-3">
+          <div class="mb-3" hidden>
             <label class="form-label fw-bold">เลือกวิธีชำระเงิน</label>
             <div class="row g-2">
               <div class="col-6" id="payQRCol">
@@ -571,7 +567,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
             </div>
           </div>
 
-          <div id="qrPaymentBox" class="border rounded-3 p-3 mb-3 bg-white">
+          <div id="qrPaymentBox" class="border rounded-3 p-3 mb-3 bg-white" hidden>
             <div class="text-center mb-2">
               <span class="badge bg-info-subtle text-info-emphasis mb-2">สแกน QR Code รับชำระเงินร้านน้องดิวการค้าออนไลน์</span>
               <div class="p-2 border rounded-3 d-inline-block bg-white">
@@ -589,7 +585,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
             </div>
           </div>
 
-          <div id="codPaymentBox" class="border rounded-3 p-3 mb-3 bg-light d-none">
+          <div id="codPaymentBox" class="border rounded-3 p-3 mb-3 bg-light d-none" hidden>
             <div class="d-flex align-items-center gap-2 text-primary">
               <i class="fa-solid fa-truck-ramp-box fa-lg"></i>
               <div>
@@ -599,7 +595,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
             </div>
           </div>
 
-          <button class="btn btn-emerald w-100 py-3 fs-6 fw-bold rounded-3 shadow-sm" onclick="submitCustomerOrder()">
+          <button class="btn btn-emerald w-100 py-3 fs-6 fw-bold rounded-3 shadow-sm" disabled hidden>
             <i class="fa-solid fa-paper-plane me-2"></i> ยืนยันการสั่งซื้อสินค้า
           </button>
         </div>
@@ -640,6 +636,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
 
   <!-- TAB 4: สมัครสมาชิก & ประวัติการสั่งซื้อสะสม -->
   <section id="tabMember" class="tab-section d-none">
+    <div class="alert alert-info" role="note">ข้อมูลสมาชิกในส่วนนี้เก็บบนอุปกรณ์นี้เท่านั้น ไม่ได้รวมในข้อมูลหน้าร้านที่แชร์</div>
     <div class="row g-4">
       <div class="col-lg-5">
         <div id="memberLoggedInCard" class="modern-card mb-4 d-none">
@@ -736,6 +733,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
 
   <!-- TAB 5: Chat Online -->
   <section id="tabChat" class="tab-section d-none">
+    <div class="alert alert-info" role="note">ข้อความในหน้านี้ไม่ถูกส่งถึงร้าน กรุณาโทร <a href="tel:+66896580638" class="alert-link">089-658-0638</a> เพื่อติดต่อร้าน</div>
     <div class="row g-4">
       <div class="col-lg-8">
         <div class="modern-card">
@@ -846,6 +844,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
 
   <!-- TAB 7: สินค้านอกรายการ -->
   <section id="tabOutOfList" class="tab-section d-none">
+    <div class="alert alert-info" role="note">คำขอบนหน้านี้ไม่ถูกส่งถึงร้าน กรุณาโทร <a href="tel:+66896580638" class="alert-link">089-658-0638</a> เพื่อแจ้งรายการ</div>
     <div class="row g-4">
       <div class="col-lg-6">
         <div class="modern-card h-100">
@@ -912,7 +911,6 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
           <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-sm btn-info text-white" onclick="simulateIncomingOrderAlert()"><i class="fa-solid fa-bell-concierge me-1"></i> ทดสอบเสียงกริ่งคำสั่งซื้อใหม่</button>
             <button class="btn btn-sm btn-warning" onclick="activateSpecialUnlock10Min()"><i class="fa-solid fa-unlock-keyhole me-1"></i> ปลดล็อก "รับคำขอสินค้าพิเศษ" (10 นาที)</button>
-            <button class="btn btn-sm btn-outline-light" onclick="switchTab('tabArchitecture')"><i class="fa-solid fa-code me-1"></i> Supabase SQL</button>
             <button class="btn btn-sm btn-danger" onclick="logoutAdmin('ผู้จัดการร้านกดออกจากระบบ')"><i class="fa-solid fa-right-from-bracket me-1"></i> ออกจากระบบ</button>
           </div>
         </div>
@@ -972,7 +970,7 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
         <li class="nav-item"><button class="nav-link fw-semibold" onclick="switchAdminSubTab('subQrConfig', this)"><i class="fa-solid fa-qrcode me-1"></i> ตั้งค่า QR Code</button></li>
         <li class="nav-item"><button class="nav-link fw-semibold" onclick="switchAdminSubTab('subReturns', this)"><i class="fa-solid fa-rotate-left me-1"></i> คืนสินค้า</button></li>
         <li class="nav-item"><button class="nav-link fw-semibold" onclick="switchAdminSubTab('subPdfReport', this)"><i class="fa-solid fa-file-pdf me-1"></i> รายงาน PDF</button></li>
-        <li class="nav-item"><button class="nav-link fw-semibold text-success" onclick="switchAdminSubTab('subSupabaseCloud', this)"><i class="fa-solid fa-database me-1"></i> Supabase Cloud</button></li>
+        <li class="nav-item"><button class="nav-link fw-semibold text-success" onclick="switchAdminSubTab('subStoreCloud', this)"><i class="fa-solid fa-database me-1"></i> ข้อมูลหน้าร้านที่แชร์</button></li>
       </ul>
 
       <!-- SUB-TAB 1: จัดการสินค้า -->
@@ -1165,300 +1163,21 @@ pre.code-block { background: #0f172a; color: #e2e8f0; padding: 16px; border-radi
         </div>
       </div>
 
-      <!-- SUB-TAB: Supabase Cloud -->
-      <div id="subSupabaseCloud" class="admin-sub-section d-none">
+      <div id="subStoreCloud" class="admin-sub-section d-none">
         <div class="modern-card mb-4 border-success">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold text-success mb-0">เชื่อมต่อฐานข้อมูล Supabase Cloud (Realtime Auto-Sync)</h5>
-            <span class="badge bg-success px-3 py-2" id="adminSupabaseCurrentStateBadge">Auto Connected</span>
-          </div>
-          <div class="row g-3 align-items-end mb-3">
-            <div class="col-md-5"><label class="form-label small fw-bold">Supabase Project URL</label><input type="text" id="adminSupabaseUrlInput" class="form-control"></div>
-            <div class="col-md-5"><label class="form-label small fw-bold">Supabase Anon Key</label><input type="password" id="adminSupabaseKeyInput" class="form-control"></div>
-            <div class="col-md-2"><button class="btn btn-emerald w-100 fw-bold" onclick="connectSupabaseFromAdminPanel()">เชื่อมต่อทันที</button></div>
-          </div>
-          <div class="d-flex flex-wrap gap-2 pt-2 border-top">
-            <button class="btn btn-sm btn-outline-success" onclick="pushAllStateToSupabaseCloud(true)">อัปโหลดขึ้น Cloud (Push)</button>
-            <button class="btn btn-sm btn-outline-primary" onclick="pullStateFromSupabaseCloud(true)">ดึงข้อมูลล่าสุด (Pull)</button>
-            <button class="btn btn-sm btn-outline-danger ms-auto" onclick="disconnectSupabaseCloud()">ยกเลิกการเชื่อมต่อ</button>
+          <h5 class="fw-bold text-success">ข้อมูลหน้าร้านที่แชร์</h5>
+          <p class="text-muted small">เผยแพร่เฉพาะสินค้า ราคา หมวดหมู่ โปรโมชัน และการตั้งค่าหน้าร้าน ไม่รวมสมาชิกร้าน คำสั่งซื้อ หรือสลิป</p>
+          <p id="storeManagerNotice" class="small" role="status">กำลังตรวจสอบข้อมูลกลาง…</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="storeImportButton" class="btn btn-outline-success" onclick="importExistingStore()" disabled>ใช้ข้อมูลเดิมบนอุปกรณ์นี้</button>
+            <button id="storePublishButton" class="btn btn-emerald" onclick="publishStoreCatalog()" disabled>เผยแพร่หน้าร้าน</button>
+            <button id="storeReloadButton" class="btn btn-outline-secondary" onclick="reloadStoreCatalog()">โหลดฉบับที่เผยแพร่</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 10: Architecture & SQL -->
-  <section id="tabArchitecture" class="tab-section d-none">
-    <div class="modern-card">
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <div>
-          <h4 class="fw-bold text-success mb-1">Supabase Realtime SQL Schema (รองรับการรันซ้ำ ไม่เกิด Error 42710)</h4>
-          <small class="text-muted">ครอบคลุมตาราง dues_settings, shop_settings, dues_orders, dues_members, dues_shop_cloud_sync และตารางระบบทั้งหมด</small>
-        </div>
-        <button class="btn btn-emerald btn-sm fw-semibold" onclick="copyFullSqlScript()">
-          <i class="fa-regular fa-copy me-1"></i> คัดลอกโค้ด SQL ทั้งหมด
-        </button>
-      </div>
-      <pre class="code-block" id="fullSqlScriptBlock">-- ============================================================================
--- DUES SHOP ONLINE (น้องดิวการค้าออนไลน์) - PRODUCTION RELATIONAL & REALTIME SQL
--- ปรับปรุงให้รองรับการรันซ้ำได้ตลอด (Idempotent) แก้ไข Error 42710 เรียบร้อยแล้ว
--- ============================================================================
-
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
--- 1. ตารางตั้งค่าร้านค้าหลัก (dues_settings)
-CREATE TABLE IF NOT EXISTS dues_settings (
-  id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  is_store_open BOOLEAN DEFAULT TRUE,
-  is_cod_enabled BOOLEAN DEFAULT TRUE,
-  is_charge_shipping_enabled BOOLEAN DEFAULT TRUE,
-  is_alcohol_enabled BOOLEAN DEFAULT TRUE,
-  is_legal_alcohol_holiday BOOLEAN DEFAULT FALSE,
-  special_unlock_until BIGINT,
-  custom_qr_data_url TEXT DEFAULT '',
-  qr_account_name TEXT DEFAULT 'ชื่อบัญชี: น้องดิวการค้าออนไลน์ (Dues Shop Online)',
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-INSERT INTO dues_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
-
--- 2. ตารางตั้งค่าร้านค้า Realtime สำหรับพิกัดร้านค้าและรอบจัดส่ง (shop_settings)
-CREATE TABLE IF NOT EXISTS shop_settings (
-  id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  is_store_open BOOLEAN DEFAULT TRUE,
-  is_cod_enabled BOOLEAN DEFAULT TRUE,
-  is_alcohol_enabled BOOLEAN DEFAULT TRUE,
-  is_legal_alcohol_holiday BOOLEAN DEFAULT FALSE,
-  is_shop_location_enabled BOOLEAN DEFAULT TRUE,
-  shop_lat NUMERIC(10,6) DEFAULT 13.756300,
-  shop_lng NUMERIC(10,6) DEFAULT 100.501800,
-  disabled_rounds JSONB DEFAULT '[]'::jsonb,
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-INSERT INTO shop_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
-
--- 3. ตารางหมวดหมู่สินค้า (dues_categories)
-CREATE TABLE IF NOT EXISTS dues_categories (
-  id TEXT PRIMARY KEY,
-  group_name TEXT NOT NULL,
-  name TEXT NOT NULL,
-  is_alcohol BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 4. ตารางสินค้า (dues_products)
-CREATE TABLE IF NOT EXISTS dues_products (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  category TEXT NOT NULL,
-  description TEXT DEFAULT '',
-  price NUMERIC(10,2) NOT NULL DEFAULT 0,
-  unit_type TEXT NOT NULL DEFAULT 'ชิ้น',
-  unit_label TEXT NOT NULL DEFAULT 'ชิ้น',
-  image_url TEXT DEFAULT '',
-  is_returnable BOOLEAN DEFAULT TRUE,
-  is_out_of_stock BOOLEAN DEFAULT FALSE,
-  is_alcohol BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 5. ตารางสมาชิกร้านค้า (dues_members)
-CREATE TABLE IF NOT EXISTS dues_members (
-  id TEXT PRIMARY KEY,
-  username TEXT UNIQUE NOT NULL,
-  password TEXT NOT NULL,
-  full_name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  address TEXT DEFAULT '',
-  credits INTEGER DEFAULT 5,
-  registered_at TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 6. ตารางคำสั่งซื้อ (dues_orders)
-CREATE TABLE IF NOT EXISTS dues_orders (
-  id TEXT PRIMARY KEY,
-  order_code TEXT UNIQUE NOT NULL,
-  member_username TEXT,
-  earned_credit INTEGER DEFAULT 1,
-  credit_awarded BOOLEAN DEFAULT FALSE,
-  recipient_name TEXT NOT NULL,
-  recipient_phone TEXT NOT NULL,
-  shipping_address TEXT NOT NULL,
-  delivery_method TEXT NOT NULL,
-  order_round TEXT NOT NULL,
-  lat TEXT,
-  lng TEXT,
-  latitude NUMERIC(10,6),
-  longitude NUMERIC(10,6),
-  distance_km NUMERIC(8,2) DEFAULT 0,
-  billed_distance_km INTEGER DEFAULT 0,
-  shipping_fee NUMERIC(10,2) DEFAULT 0,
-  free_shipping_used BOOLEAN DEFAULT FALSE,
-  items JSONB NOT NULL DEFAULT '[]'::jsonb,
-  subtotal NUMERIC(10,2) NOT NULL DEFAULT 0,
-  credit_discount NUMERIC(10,2) DEFAULT 0,
-  net_total NUMERIC(10,2) NOT NULL DEFAULT 0,
-  payment_method TEXT NOT NULL,
-  payment_status TEXT NOT NULL DEFAULT 'รอตรวจสอบ',
-  slip_url TEXT DEFAULT '',
-  shipping_status TEXT NOT NULL DEFAULT 'กำลังเตรียมสินค้า',
-  is_next_day_delivery BOOLEAN DEFAULT FALSE,
-  payment_deadline TIMESTAMPTZ,
-  reviewed BOOLEAN DEFAULT FALSE,
-  cancel_reason TEXT,
-  cancelled_by TEXT,
-  cancelled_at TIMESTAMPTZ,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 7. ตารางรีวิวจากลูกค้าจริง (dues_reviews)
-CREATE TABLE IF NOT EXISTS dues_reviews (
-  id TEXT PRIMARY KEY,
-  order_id TEXT,
-  order_code TEXT,
-  reviewer_name TEXT NOT NULL,
-  rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
-  comment TEXT NOT NULL,
-  photo_url TEXT DEFAULT '',
-  video_duration NUMERIC(4,2) DEFAULT 0,
-  created_at_label TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 8. ตารางประกาศโปรโมชั่นหน้าร้าน (dues_promotions)
-CREATE TABLE IF NOT EXISTS dues_promotions (
-  id TEXT PRIMARY KEY,
-  badge TEXT NOT NULL,
-  title TEXT NOT NULL,
-  description TEXT NOT NULL,
-  created_at_label TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 9. ตารางแชทออนไลน์สด (dues_chat_messages)
-CREATE TABLE IF NOT EXISTS dues_chat_messages (
-  id TEXT PRIMARY KEY,
-  sender_role TEXT NOT NULL CHECK (sender_role IN ('customer', 'shop')),
-  sender_name TEXT NOT NULL,
-  message TEXT NOT NULL,
-  timestamp_label TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 10. ตารางคำขอสินค้านอกรายการ / คำขอพิเศษ 10 นาที (dues_special_requests)
-CREATE TABLE IF NOT EXISTS dues_special_requests (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  address TEXT DEFAULT '-',
-  request_type TEXT NOT NULL,
-  detail TEXT NOT NULL,
-  image_url TEXT DEFAULT '',
-  status TEXT DEFAULT 'รอผู้จัดการร้านตรวจสอบ',
-  manager_note TEXT DEFAULT '',
-  created_at_label TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 11. ตารางคำขอคืนสินค้า (dues_returns)
-CREATE TABLE IF NOT EXISTS dues_returns (
-  id TEXT PRIMARY KEY,
-  order_id TEXT NOT NULL,
-  order_code TEXT NOT NULL,
-  customer_name TEXT NOT NULL,
-  reason TEXT NOT NULL,
-  distance_km NUMERIC(8,2) DEFAULT 0,
-  rounded_km INTEGER DEFAULT 1,
-  return_fee NUMERIC(10,2) DEFAULT 20,
-  status TEXT DEFAULT 'รอพิจารณา',
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 12. ตารางบล็อกมิจฉาชีพ (dues_blacklist)
-CREATE TABLE IF NOT EXISTS dues_blacklist (
-  id TEXT PRIMARY KEY,
-  block_type TEXT NOT NULL,
-  target TEXT NOT NULL,
-  duration_label TEXT NOT NULL,
-  expire_time TEXT NOT NULL,
-  reason TEXT,
-  created_at_label TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 13. ตารางบันทึกประวัติระบบ (dues_system_logs)
-CREATE TABLE IF NOT EXISTS dues_system_logs (
-  id TEXT PRIMARY KEY,
-  timestamp_label TEXT,
-  event_type TEXT NOT NULL,
-  actor TEXT NOT NULL,
-  details TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 14. ตารางซิงค์สถานะรวม Cloud (dues_shop_cloud_sync)
-CREATE TABLE IF NOT EXISTS dues_shop_cloud_sync (
-  store_id TEXT PRIMARY KEY,
-  app_payload JSONB NOT NULL DEFAULT '{}'::jsonb,
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- ============================================================================
--- เปิดใช้งาน Row Level Security (RLS) และนโยบายสำหรับ Anon Key
--- ============================================================================
-DO $$
-DECLARE
-  tbl TEXT;
-BEGIN
-  FOREACH tbl IN ARRAY ARRAY[
-    'dues_settings', 'shop_settings', 'dues_categories', 'dues_products',
-    'dues_members', 'dues_orders', 'dues_reviews', 'dues_promotions',
-    'dues_chat_messages', 'dues_special_requests', 'dues_returns',
-    'dues_blacklist', 'dues_system_logs', 'dues_shop_cloud_sync'
-  ]
-  LOOP
-    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY;', tbl);
-    EXECUTE format('DROP POLICY IF EXISTS "Public full access %I" ON %I;', tbl, tbl);
-    EXECUTE format('CREATE POLICY "Public full access %I" ON %I FOR ALL USING (true) WITH CHECK (true);', tbl, tbl);
-  END LOOP;
-END $$;
-
--- ============================================================================
--- เปิดใช้งาน Supabase Realtime เฉพาะตารางที่ยังไม่ได้อยู่ใน publication
--- ============================================================================
-DO $$
-DECLARE
-  tbl TEXT;
-BEGIN
-  FOREACH tbl IN ARRAY ARRAY[
-    'dues_settings',
-    'shop_settings',
-    'dues_categories',
-    'dues_products',
-    'dues_members',
-    'dues_orders',
-    'dues_reviews',
-    'dues_promotions',
-    'dues_chat_messages',
-    'dues_special_requests',
-    'dues_returns',
-    'dues_shop_cloud_sync'
-  ]
-  LOOP
-    IF NOT EXISTS (
-      SELECT 1
-      FROM pg_publication_tables
-      WHERE pubname = 'supabase_realtime'
-        AND schemaname = 'public'
-        AND tablename = tbl
-    ) THEN
-      EXECUTE format('ALTER PUBLICATION supabase_realtime ADD TABLE public.%I;', tbl);
-    END IF;
-  END LOOP;
-END $$;</pre>
-    </div>
-  </section>
 </main>
 
 <!-- Floating Buttons -->
@@ -1495,9 +1214,9 @@ END $$;</pre>
       </div>
       <div class="modal-body">
         <form onsubmit="event.preventDefault(); performAdminLogin();" autocomplete="off">
-          <div class="mb-3"><label class="form-label">Username</label><input type="password" id="loginUsernameInput" class="form-control" autocomplete="new-password"></div>
-          <div class="mb-3"><label class="form-label">Password</label><input type="password" id="loginPasswordInput" class="form-control" autocomplete="new-password"></div>
-          <button type="submit" class="btn btn-emerald w-100 py-2 fw-bold">เข้าสู่ระบบหลังร้าน</button>
+          <div id="managerEmailField" class="mb-3"><label class="form-label" for="loginUsernameInput">อีเมลผู้จัดการ</label><input type="email" id="loginUsernameInput" class="form-control" autocomplete="username" required></div>
+          <div class="mb-3"><label class="form-label" for="loginPasswordInput">รหัสผ่าน</label><input type="password" id="loginPasswordInput" class="form-control" autocomplete="current-password" required></div>
+          <button type="submit" id="managerLoginButton" class="btn btn-emerald w-100 py-2 fw-bold">เข้าสู่ระบบหลังร้าน</button>
         </form>
       </div>
     </div>
@@ -1573,30 +1292,16 @@ END $$;</pre>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 /********************************************************************
  * 1. ค่าคงที่ & ระบบตรวจสอบสิทธิ์ผู้จัดการร้าน
  ********************************************************************/
-const _0xAuthVerify = (u, p) => {
-  const encU = [68,117,101,115,32,68,97,110,103,32,115,104,111,112].map(c => String.fromCharCode(c)).join("");
-  const encP = [68,117,101,115,32,68,97,110,103,32,51,56,49,54,54,48,55,51].map(c => String.fromCharCode(c)).join("");
-  return u === encU && p === encP;
-};
 
 const ORDER_ROUNDS = ["06:30", "08:30", "10:30", "12:30", "14:30", "16:30", "18:30", "20:30", "รอบพิเศษ"];
 const DEFAULT_SHOP_COORDS = { lat: 13.756300, lng: 100.501800, name: "น้องดิวการค้าออนไลน์ (Dues Shop Online)" };
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
 const FREE_SHIPPING_THRESHOLD = 1000;
-const SUPABASE_CONFIG_STORAGE_KEY = "DUES_SHOP_SUPABASE_CONFIG_V1";
-const DEFAULT_SUPABASE_URL = "about:invalid#zPythonSafez";
-const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhidHB4d2ZzanJzd2Nnb2Rwc3BrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTcwNzksImV4cCI6MjExMjU3MzA3OX0.cx7ryxh3lKQYCLvj1ZciGQLa2WPfPDfPRWb1tH7DEO8";
-
-let supabaseClient = null;
-let supabaseRealtimeChannel = null;
-let isSupabaseConnected = false;
-let isPullingFromCloud = false;
 let currentLang = "th";
 
 const I18N_DICT = {
@@ -1781,29 +1486,26 @@ function syncCurrentMemberCredits() {
   }
 }
 
+const stateStorageKey = "DUES_SHOP_ONLINE_STATE_V2";
+let legacyStore = null;
+
 function loadStateFromStorage() {
   try {
-    const raw = localStorage.getItem("DUES_SHOP_ONLINE_STATE_V2");
+    const raw = localStorage.getItem(stateStorageKey);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const { categories, products, promotions, shopSettings, adminSession, ...localState } = parsed;
+      if ([categories, products, promotions].every(Array.isArray) && shopSettings) {
+        legacyStore = { categories, products, promotions, shopSettings: { ...appState.shopSettings, ...shopSettings } };
+      }
       appState = {
         ...appState,
-        ...parsed,
-        shopSettings: {
-          ...appState.shopSettings,
-          ...(parsed.shopSettings || {}),
-          disabledRounds: Array.isArray(parsed.shopSettings?.disabledRounds) ? parsed.shopSettings.disabledRounds : []
-        },
-        categories: Array.isArray(parsed.categories) && parsed.categories.length > 0 ? parsed.categories : [...INITIAL_CATEGORIES],
+        ...localState,
         reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [...INITIAL_REVIEWS],
-        promotions: Array.isArray(parsed.promotions) && parsed.promotions.length > 0 ? parsed.promotions : [...INITIAL_PROMOTIONS],
         chatMessages: Array.isArray(parsed.chatMessages) && parsed.chatMessages.length > 0 ? parsed.chatMessages : [...INITIAL_CHAT_MESSAGES],
         members: Array.isArray(parsed.members) ? parsed.members : [],
         orders: Array.isArray(parsed.orders) ? parsed.orders : []
       };
-      if (!appState.categories.some(c => c.name === "บริการอื่นๆ")) {
-        appState.categories.push({ id: "cat-service", group: "บริการอื่นๆ", name: "บริการอื่นๆ", isAlcohol: false });
-      }
       syncCurrentMemberCredits();
     }
   } catch (err) {
@@ -1811,16 +1513,15 @@ function loadStateFromStorage() {
   }
 }
 
-function saveStateToStorage(syncToCloud = true) {
+function saveStateToStorage() {
   try {
     syncCurrentMemberCredits();
-    localStorage.setItem("DUES_SHOP_ONLINE_STATE_V2", JSON.stringify(appState));
-    if (syncToCloud && isSupabaseConnected && !isPullingFromCloud) {
-      pushAllStateToSupabaseCloud(false);
-    }
+    const { categories, products, promotions, shopSettings, adminSession, ...localState } = appState;
+    localStorage.setItem(stateStorageKey, JSON.stringify({ ...localState, ...legacyStore }));
   } catch (err) {
     console.warn("Save storage skipped:", err);
   }
+  updateStoreManagerControls();
 }
 
 /********************************************************************
@@ -1841,6 +1542,8 @@ function calculateDistanceServiceFee(distanceKm) {
 /********************************************************************
  * 4. นาฬิกา Realtime + ระบบเปิด/ปิดรอบจัดส่ง + รอบพิเศษ
  ********************************************************************/
+const shopClock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Bangkok", hourCycle: "h23" });
+
 function isRoundOpenRealtime(roundStr, now = new Date()) {
   if (!appState.shopSettings.isStoreOpen) return false;
   const disabledList = appState.shopSettings.disabledRounds || [];
@@ -1851,25 +1554,24 @@ function isRoundOpenRealtime(roundStr, now = new Date()) {
   }
   const [rHour, rMin] = roundStr.split(":").map(Number);
   const roundMinutes = rHour * 60 + rMin;
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const [shopHour, shopMinute] = shopClock.format(now).split(":").map(Number);
+  const currentMinutes = shopHour * 60 + shopMinute;
   return currentMinutes < roundMinutes;
 }
 
 function updateRealtimeClockAndRounds() {
   const now = new Date();
-  const thaiMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+  const shopTime = shopClock.format(now);
   const dateEl = document.getElementById("rtDateText");
   const timeEl = document.getElementById("rtTimeText");
   if (dateEl) {
-    dateEl.textContent = currentLang === "th"
-      ? `วันที่ ${now.getDate()} ${thaiMonths[now.getMonth()]} พ.ศ. ${now.getFullYear() + 543}`
-      : now.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+    dateEl.textContent = now.toLocaleDateString(currentLang === "th" ? "th-TH" : "en-US", { weekday: "short", year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Bangkok" });
   }
   if (timeEl) {
-    timeEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")} ${currentLang === "th" ? "น." : ""}`;
+    timeEl.textContent = `${shopTime} ${currentLang === "th" ? "น. (เวลาไทย)" : "ICT"}`;
   }
 
-  const isAfter22 = now.getHours() >= 22;
+  const isAfter22 = Number(shopTime.slice(0, 2)) >= 22;
   const after22Banner = document.getElementById("after22Banner");
   if (after22Banner) after22Banner.classList.toggle("d-none", !isAfter22);
 
@@ -1982,7 +1684,6 @@ async function toggleOrderRoundByAdmin(roundStr, isEnabled) {
   appState.shopSettings.disabledRounds = disabled;
   addSystemLog("TOGGLE_ROUND", "Manager", `${isEnabled ? 'เปิด' : 'ปิด'}รอบจัดส่ง: ${roundStr}`);
   saveStateToStorage(true);
-  await syncShopSettingsTableRealtime();
   renderAdminRoundToggles();
   renderOrderRoundsRealtime(new Date());
 }
@@ -2005,7 +1706,6 @@ async function saveShopCoordinatesRealtime() {
   appState.shopSettings.shopLng = lngVal;
   addSystemLog("UPDATE_SHOP_COORDS", "Manager", `อัปเดตพิกัดร้านค้า: ${latVal}, ${lngVal}`);
   saveStateToStorage(true);
-  await syncShopSettingsTableRealtime();
   focusShopLocation();
   updateCartSummary();
   Swal.fire("บันทึกพิกัดร้านค้าสำเร็จ", `ใช้พิกัดใหม่ (${latVal.toFixed(6)}, ${lngVal.toFixed(6)}) คำนวณระยะทางแบบ Real-time ทันที`, "success");
@@ -2028,7 +1728,7 @@ function isAlcoholPurchaseAllowed() {
   const now = new Date();
   if (!appState.shopSettings.isAlcoholEnabled) return { allowed: false, reason: "ผู้จัดการร้านปิดจำหน่ายเครื่องดื่มแอลกอฮอล์ชั่วคราว" };
   if (appState.shopSettings.isLegalAlcoholHoliday) return { allowed: false, reason: "หยุดจำหน่ายในวันห้ามขายตามกฎหมาย" };
-  if (now.getHours() >= 22) return { allowed: false, reason: "เกินเวลา 22:00 น. ตามที่กฎหมายกำหนด" };
+  if (Number(shopClock.format(now).slice(0, 2)) >= 22) return { allowed: false, reason: "เกินเวลา 22:00 น. ตามเวลาร้าน" };
   return { allowed: true, reason: "" };
 }
 
@@ -2066,7 +1766,7 @@ function renderCategoryChips() {
   let html = `<span class="category-chip ${appState.selectedCategory === 'ALL' ? 'active' : ''}" onclick="selectCategoryFilter('ALL')"><i class="fa-solid fa-layer-group"></i> ทั้งหมด (${appState.products.length})</span>`;
   filteredCats.forEach(cat => {
     const count = appState.products.filter(p => p.category === cat.name).length;
-    html += `<span class="category-chip ${appState.selectedCategory === cat.name ? 'active' : ''}" onclick="selectCategoryFilter('${cat.name}')"><i class="fa-solid fa-tag"></i> ${cat.name} (${count})</span>`;
+    html += `<button type="button" class="category-chip ${appState.selectedCategory === cat.name ? 'active' : ''}" data-category="${escapeStoreHtml(cat.name)}" onclick="selectCategoryFilter(this.dataset.category)"><i class="fa-solid fa-tag"></i> ${escapeStoreHtml(cat.name)} (${count})</button>`;
   });
   container.innerHTML = html;
 }
@@ -2118,25 +1818,25 @@ function renderProducts() {
           <div class="d-flex justify-content-between small mb-1"><span>น้ำหนัก:</span><span class="fw-bold text-success" id="calcPricePreview_${prod.id}">${calculateKiloPrice(prod.price, 500).toFixed(2)} บาท (500 กรัม)</span></div>
           <div class="input-group input-group-sm"><span class="input-group-text">กรัม</span><input type="number" min="50" step="50" id="weightGrams_${prod.id}" class="form-control" value="500" oninput="onProductWeightInputChange('${prod.id}', ${prod.price})"></div>
         </div>`
-      : `<div class="input-group input-group-sm mb-2"><span class="input-group-text">จำนวน (${prod.unitLabel})</span><input type="number" min="1" value="1" id="pieceQty_${prod.id}" class="form-control text-center"></div>`;
+      : `<div class="input-group input-group-sm mb-2"><span class="input-group-text">จำนวน (${escapeStoreHtml(prod.unitLabel)})</span><input type="number" min="1" value="1" id="pieceQty_${prod.id}" class="form-control text-center"></div>`;
 
     return `
       <div class="col-sm-6 col-lg-4 col-xl-3">
         <div class="product-card">
           <div class="product-img-wrapper" onclick="openProductImagePopup('${prod.id}')">
             <span class="product-status-badge ${disableBuy ? 'bg-danger' : 'bg-success'} text-white">${disableBuy ? 'งดจำหน่ายชั่วคราว' : 'พร้อมจำหน่าย'}</span>
-            <img src="${prod.imageUrl}" alt="${prod.name}">
+            <img src="${storeImageSrc(prod.imageUrl)}" alt="${escapeStoreHtml(prod.name)}">
           </div>
           <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
             <div>
-              <span class="badge bg-info-subtle text-info-emphasis mb-1">${prod.category}</span>
-              <h6 class="fw-bold mb-1">${prod.name}</h6>
-              <p class="text-muted small mb-2">${prod.description || ""}</p>
+              <span class="badge bg-info-subtle text-info-emphasis mb-1">${escapeStoreHtml(prod.category)}</span>
+              <h6 class="fw-bold mb-1">${escapeStoreHtml(prod.name)}</h6>
+              <p class="text-muted small mb-2">${escapeStoreHtml(prod.description || "")}</p>
             </div>
             <div>
               <div class="d-flex justify-content-between align-items-baseline mb-2">
                 <span class="fs-5 fw-bold text-success">฿${Number(prod.price).toLocaleString()}</span>
-                <span class="small text-muted">ต่อ 1 ${prod.unitLabel}</span>
+                <span class="small text-muted">ต่อ 1 ${escapeStoreHtml(prod.unitLabel)}</span>
               </div>
               ${selectorUI}
               <button class="btn ${disableBuy ? 'btn-secondary' : 'btn-emerald'} w-100 btn-sm py-2 fw-semibold" ${disableBuy ? 'disabled' : ''} onclick="addToCart('${prod.id}')">
@@ -2187,7 +1887,7 @@ function addToCart(prodId) {
   }
   saveStateToStorage(false);
   updateCartSummary();
-  Swal.fire({ toast: true, position: "top-end", icon: "success", title: `เพิ่ม "${prod.name}" ลงตะกร้าแล้ว`, showConfirmButton: false, timer: 1200 });
+  Swal.fire({ toast: true, position: "top-end", icon: "success", title: `เพิ่ม "${escapeStoreHtml(prod.name)}" ลงตะกร้าแล้ว`, showConfirmButton: false, timer: 1200 });
 }
 
 function updateCartItemQty(cartItemId, newVal) {
@@ -2345,8 +2045,8 @@ function updateCartSummary() {
     <thead class="table-light"><tr><th>สินค้า</th><th>ราคา</th><th style="width:150px;">จำนวน</th><th class="text-end">รวม</th><th></th></tr></thead>
     <tbody>${appState.cart.map(item => `
       <tr>
-        <td class="fw-semibold">${item.name}</td>
-        <td>฿${item.unitPrice} / ${item.unitLabel}</td>
+        <td class="fw-semibold">${escapeStoreHtml(item.name)}</td>
+        <td>฿${item.unitPrice} / ${escapeStoreHtml(item.unitLabel)}</td>
         <td>
           ${item.unitType === "กิโลกรัม"
             ? `<input type="number" min="50" step="50" class="form-control form-control-sm" value="${item.grams}" onchange="updateCartItemQty('${item.cartItemId}', this.value)">`
@@ -2540,58 +2240,6 @@ function focusShopLocation() {
 /********************************************************************
  * 9. สร้างคำสั่งซื้อ & ระบบเครดิตสะสมเมื่อผู้จัดการร้านกดยืนยันชำระเงินเท่านั้น
  ********************************************************************/
-async function syncSingleMemberToSupabaseTable(memberObj) {
-  if (!isSupabaseConnected || !supabaseClient || !memberObj) return;
-  try {
-    await supabaseClient.from("dues_members").upsert({
-      id: memberObj.id,
-      username: memberObj.username,
-      password: memberObj.password,
-      full_name: memberObj.fullName,
-      phone: memberObj.phone,
-      address: memberObj.address || "",
-      credits: Number(memberObj.credits) || 0,
-      registered_at: memberObj.registeredAt || new Date().toLocaleDateString("th-TH")
-    }, { onConflict: "id" });
-  } catch (err) {
-    console.warn("dues_members sync skipped:", err.message);
-  }
-}
-
-async function syncSingleOrderToSupabaseTable(orderObj) {
-  if (!isSupabaseConnected || !supabaseClient) return;
-  try {
-    await supabaseClient.from("dues_orders").upsert({
-      id: orderObj.id,
-      order_code: orderObj.orderCode,
-      member_username: orderObj.memberUsername || null,
-      earned_credit: Number(orderObj.earnedCredit) || 1,
-      recipient_name: orderObj.recipientName,
-      recipient_phone: orderObj.recipientPhone,
-      shipping_address: orderObj.shippingAddress,
-      delivery_method: orderObj.deliveryMethod,
-      order_round: orderObj.orderRound,
-      latitude: Number(orderObj.lat) || null,
-      longitude: Number(orderObj.lng) || null,
-      distance_km: Number(orderObj.distanceKm) || 0,
-      shipping_fee: Number(orderObj.shippingFee) || 0,
-      items: Array.isArray(orderObj.items) ? orderObj.items : [],
-      subtotal: Number(orderObj.subtotal) || 0,
-      credit_discount: Number(orderObj.creditDiscount) || 0,
-      net_total: Number(orderObj.netTotal) || 0,
-      payment_method: orderObj.paymentMethod,
-      payment_status: orderObj.paymentStatus,
-      shipping_status: orderObj.shippingStatus,
-      cancel_reason: orderObj.cancelReason || null,
-      cancelled_by: orderObj.cancelledBy || null,
-      cancelled_at: orderObj.cancelledAt || null,
-      created_at: orderObj.createdAt,
-      updated_at: new Date().toISOString()
-    }, { onConflict: "id" });
-  } catch (err) {
-    console.warn("dues_orders sync skipped:", err.message);
-  }
-}
 
 function adjustMemberAndCustomerCredits(memberUsername, deltaCredits) {
   const delta = Number(deltaCredits) || 0;
@@ -2605,7 +2253,6 @@ function adjustMemberAndCustomerCredits(memberUsername, deltaCredits) {
         appState.currentMember.credits = appState.members[memIdx].credits;
         appState.customerCredits = appState.members[memIdx].credits;
       }
-      syncSingleMemberToSupabaseTable(appState.members[memIdx]);
       return;
     }
   }
@@ -2639,123 +2286,6 @@ function revokeOrderCreditUponCancellation(ord) {
   }
 }
 
-async function submitCustomerOrder() {
-  if (appState.cart.length === 0) {
-    Swal.fire("ตะกร้าสินค้าว่างเปล่า", "กรุณาเลือกสินค้าลงตะกร้าก่อนสั่งซื้อ", "warning");
-    return;
-  }
-  const name = document.getElementById("custName").value.trim();
-  const phone = document.getElementById("custPhone").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  if (!name || !phone || !address) {
-    Swal.fire("ข้อมูลไม่ครบถ้วน", "กรุณากรอก ชื่อผู้รับ, เบอร์โทรศัพท์ และที่อยู่จัดส่ง", "warning");
-    return;
-  }
-
-  const payMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-  if (payMethod === "COD" && !appState.shopSettings.isCodEnabled) {
-    Swal.fire("ระบบเก็บเงินปลายทางปิดชั่วคราว", "กรุณาเลือกชำระเงินผ่าน QR Payment", "warning");
-    return;
-  }
-  if (payMethod === "QR Payment" && !currentSlipDataUrl) {
-    Swal.fire("กรุณาแนบสลิปการโอนเงิน", "สำหรับการชำระแบบ QR Payment ต้องแนบรูปสลิป", "warning");
-    return;
-  }
-
-  const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
-  const orderRound = document.getElementById("selectedOrderRound").value;
-  if (!isRoundOpenRealtime(orderRound, new Date())) {
-    Swal.fire("รอบจัดส่งนี้ปิดรับแล้ว", "กรุณาเลือกรอบจัดส่งอื่นที่เปิดให้บริการ", "warning");
-    return;
-  }
-
-  const isLocationEnabled = appState.shopSettings.isShopLocationEnabled !== false;
-  const distKm = parseFloat(document.getElementById("pinDistanceKm").value) || 0;
-  const shippingCalc = calculateDistanceServiceFee(distKm);
-  const subtotal = appState.cart.reduce((s, i) => s + Number(i.totalPrice), 0);
-  const isOver1000Free = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const isAdminShippingOff = appState.shopSettings.isChargeShippingEnabled === false;
-  const isFreeShippingApplied = !isLocationEnabled || isOver1000Free || isAdminShippingOff;
-
-  const shippingFee = (deliveryMethod === "จัดส่งถึงบ้าน" && !isFreeShippingApplied) ? shippingCalc.fee : 0;
-  const totalBeforeDiscount = subtotal + shippingFee;
-  const useCredit = document.getElementById("useCreditSwitch").checked;
-  const creditDiscount = useCredit ? Math.min(appState.customerCredits, totalBeforeDiscount) : 0;
-  const netTotal = Math.max(0, totalBeforeDiscount - creditDiscount);
-
-  const activeMemberUsername = appState.currentMember ? appState.currentMember.username : null;
-
-  // หากลูกค้าใช้เครดิตส่วนลดในการสั่งซื้อ ให้หักเครดิตที่ใช้ไปทันที
-  if (useCredit && creditDiscount > 0) {
-    adjustMemberAndCustomerCredits(activeMemberUsername, -creditDiscount);
-  }
-
-  // เครดิตสะสมใหม่จะยังไม่ให้ทันทีตอนสั่งซื้อ ต้องรอผู้จัดการร้านกดยืนยันชำระเงินแล้วเท่านั้น!
-  const pendingOrderCredit = activeMemberUsername ? 2 : 1;
-
-  const now = new Date();
-  const orderCode = "DUES-" + now.getFullYear().toString().slice(-2) +
-    String(now.getMonth() + 1).padStart(2, "0") +
-    String(now.getDate()).padStart(2, "0") + "-" + Math.floor(1000 + Math.random() * 9000);
-
-  const newOrder = {
-    id: "ord-" + Date.now(),
-    orderCode,
-    memberUsername: activeMemberUsername,
-    earnedCredit: pendingOrderCredit,
-    creditAwarded: false, // จะเปลี่ยนเป็น true เมื่อผู้จัดการร้านกดยืนยันชำระเงินเท่านั้น
-    recipientName: name,
-    recipientPhone: phone,
-    shippingAddress: address,
-    deliveryMethod,
-    orderRound,
-    lat: document.getElementById("pinLat").value,
-    lng: document.getElementById("pinLng").value,
-    distanceKm: distKm,
-    shippingFee,
-    items: [...appState.cart],
-    subtotal,
-    creditDiscount,
-    netTotal,
-    paymentMethod: payMethod,
-    paymentStatus: payMethod === "QR Payment" ? "รอตรวจสอบ" : "รอชำระปลายทาง (COD)",
-    slipUrl: currentSlipDataUrl || "",
-    shippingStatus: "กำลังเตรียมสินค้า",
-    createdAt: now.toISOString(),
-    paymentDeadline: new Date(now.getTime() + 2 * 60 * 60 * 1000).toISOString(),
-    reviewed: false
-  };
-
-  appState.orders.unshift(newOrder);
-  appState.cart = [];
-  currentSlipDataUrl = "";
-  document.getElementById("slipFileInput").value = "";
-  document.getElementById("slipPreviewWrapper").classList.add("d-none");
-
-  pushCustomerNotification(
-    `รับคำสั่งซื้อ ${orderCode} เรียบร้อยแล้ว`,
-    `ยอดสุทธิ ${netTotal.toFixed(2)} บาท รอบ ${orderRound} (รอผู้จัดการร้านยืนยันชำระเงินเพื่อรับเครดิตสะสม +${pendingOrderCredit} บาท)`,
-    "ORDER_RECEIVED"
-  );
-  addSystemLog("NEW_ORDER", name, `สร้างคำสั่งซื้อ ${orderCode} ยอดสุทธิ ${netTotal.toFixed(2)} บาท`);
-
-  saveStateToStorage(true);
-  await syncSingleOrderToSupabaseTable(newOrder);
-
-  updateCartSummary();
-  renderCustomerOrders();
-  renderMemberSystemUI();
-  renderAdminAllTables();
-
-  playOrderBellSound();
-
-  Swal.fire({
-    icon: "success",
-    title: `สั่งซื้อสำเร็จ! เลขที่ ${orderCode}`,
-    html: `ยอดสุทธิ <strong>${netTotal.toFixed(2)} บาท</strong> (${payMethod})<br><small class="text-muted">เครดิตสะสม +${pendingOrderCredit} บาท จะได้รับเมื่อผู้จัดการร้านกดยืนยันชำระเงินแล้ว</small>`,
-    confirmButtonColor: "#10b981"
-  }).then(() => switchTab("tabOrders"));
-}
 
 function checkUnpaidOrdersAutoCancel(now) {
   let changed = false;
@@ -2766,7 +2296,6 @@ function checkUnpaidOrdersAutoCancel(now) {
         ord.shippingStatus = "ยกเลิกคำสั่งซื้อ";
         revokeOrderCreditUponCancellation(ord);
         changed = true;
-        syncSingleOrderToSupabaseTable(ord);
       }
     }
   });
@@ -2898,7 +2427,6 @@ async function cancelOrderByCustomer(orderId) {
   addSystemLog("CUSTOMER_CANCEL_ORDER", ord.recipientName, `ลูกค้ายกเลิกคำสั่งซื้อ ${ord.orderCode}`);
 
   saveStateToStorage(true);
-  await syncSingleOrderToSupabaseTable(ord);
 
   updateCartSummary();
   renderCustomerOrders();
@@ -2945,7 +2473,7 @@ function renderCustomerOrders() {
   container.innerHTML = appState.orders.map(ord => {
     const itemsList = Array.isArray(ord.items) ? ord.items : [];
     const itemsText = itemsList.length > 0
-      ? itemsList.map(i => i.unitType === "กิโลกรัม" ? `${i.name} (${i.grams} กรัม)` : `${i.name} (${i.quantity} ${i.unitLabel})`).join(", ")
+      ? itemsList.map(i => i.unitType === "กิโลกรัม" ? `${escapeStoreHtml(i.name)} (${i.grams} กรัม)` : `${escapeStoreHtml(i.name)} (${i.quantity} ${escapeStoreHtml(i.unitLabel)})`).join(", ")
       : "รายการสินค้าตามใบสั่งซื้อ";
     const isDelivered = ord.shippingStatus === "จัดส่งสำเร็จ";
     const isCancelled = ord.shippingStatus === "ยกเลิกคำสั่งซื้อ";
@@ -3011,7 +2539,6 @@ function markOrderDeliveredByCustomer(orderId) {
   ord.shippingStatus = "จัดส่งสำเร็จ";
   // หมายเหตุ: การอนุมัติเครดิตสะสมต้องรอผู้จัดการร้านกดยืนยันชำระเงิน (verifyOrderPayment) เท่านั้น
   saveStateToStorage(true);
-  syncSingleOrderToSupabaseTable(ord);
   renderCustomerOrders();
   renderMemberSystemUI();
   renderAdminAllTables();
@@ -3082,7 +2609,6 @@ async function registerNewMemberAccount() {
     const ordPhone = String(ord.recipientPhone || "").replace(/[^0-9]/g, "");
     if (!ord.memberUsername && cleanPhone && ordPhone === cleanPhone) {
       ord.memberUsername = u;
-      syncSingleOrderToSupabaseTable(ord);
     }
   });
 
@@ -3091,7 +2617,6 @@ async function registerNewMemberAccount() {
   appState.customerCredits = newMember.credits;
 
   saveStateToStorage(true);
-  await syncSingleMemberToSupabaseTable(newMember);
 
   renderMemberSystemUI();
   updateCartSummary();
@@ -3123,7 +2648,6 @@ function loginMemberAccount() {
     const ordPhone = String(ord.recipientPhone || "").replace(/[^0-9]/g, "");
     if (!ord.memberUsername && cleanPhone && ordPhone === cleanPhone) {
       ord.memberUsername = found.username;
-      syncSingleOrderToSupabaseTable(ord);
     }
   });
 
@@ -3212,7 +2736,7 @@ function renderMemberSystemUI() {
           const isCancelled = ord.shippingStatus === "ยกเลิกคำสั่งซื้อ" || String(ord.paymentStatus).includes("ยกเลิก");
           const itemsList = Array.isArray(ord.items) ? ord.items : [];
           const itemsSummary = itemsList.length > 0
-            ? itemsList.map(i => i.unitType === "กิโลกรัม" ? `${i.name} (${i.grams} กรัม)` : `${i.name} x${i.quantity}`).join(", ")
+            ? itemsList.map(i => i.unitType === "กิโลกรัม" ? `${escapeStoreHtml(i.name)} (${i.grams} กรัม)` : `${escapeStoreHtml(i.name)} x${i.quantity}`).join(", ")
             : "รายการสินค้าตามใบสั่งซื้อ";
           const createdDateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString("th-TH") : "-";
 
@@ -3271,33 +2795,6 @@ function renderMemberSystemUI() {
 /********************************************************************
  * 13. ระบบผู้จัดการร้าน (Admin) & การอนุมัติชำระเงินเพื่อรับเครดิต
  ********************************************************************/
-function openAdminLoginModal() {
-  document.getElementById("loginUsernameInput").value = "";
-  document.getElementById("loginPasswordInput").value = "";
-  new bootstrap.Modal(document.getElementById("adminLoginModal")).show();
-}
-
-function performAdminLogin() {
-  const u = document.getElementById("loginUsernameInput").value.trim();
-  const p = document.getElementById("loginPasswordInput").value.trim();
-  if (_0xAuthVerify(u, p)) {
-    appState.adminSession = { isLoggedIn: true, loginTime: Date.now(), lastActivity: Date.now() };
-    saveStateToStorage(false);
-    updateAdminAuthUI();
-    bootstrap.Modal.getInstance(document.getElementById("adminLoginModal")).hide();
-    switchTab("tabAdmin");
-  } else {
-    Swal.fire("เข้าสู่ระบบไม่สำเร็จ", "ข้อมูลผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง", "error");
-  }
-}
-
-function logoutAdmin() {
-  appState.adminSession = { isLoggedIn: false, loginTime: null, lastActivity: null };
-  saveStateToStorage(false);
-  updateAdminAuthUI();
-  switchTab("tabStore");
-}
-
 function checkAdminSessionTimeout(now) {
   if (!appState.adminSession.isLoggedIn) return;
   const remainMs = Math.max(0, SESSION_TIMEOUT_MS - (now.getTime() - (appState.adminSession.lastActivity || now.getTime())));
@@ -3310,8 +2807,7 @@ function updateAdminAuthUI() {
   const isLogged = appState.adminSession.isLoggedIn;
   document.getElementById("adminLockedView").classList.toggle("d-none", isLogged);
   document.getElementById("adminDashboardContent").classList.toggle("d-none", !isLogged);
-  const navArch = document.getElementById("navItemArchitecture");
-  if (navArch) navArch.classList.toggle("d-none", !isLogged);
+  renderShopSettingLabels();
 
   if (isLogged) {
     document.getElementById("adminToggleStoreOpen").checked = appState.shopSettings.isStoreOpen;
@@ -3329,6 +2825,13 @@ function updateAdminAuthUI() {
   updateCartSummary();
 }
 
+function renderShopSettingLabels() {
+  document.getElementById("adminStoreSaleLabel").textContent = appState.shopSettings.isStoreOpen ? "เปิดขายปกติ" : "ปิดร้านชั่วคราว";
+  document.getElementById("topShopOpenStatus").textContent = appState.shopSettings.isStoreOpen ? "เปิดให้บริการ" : "ปิดรับออเดอร์ชั่วคราว";
+  document.getElementById("adminCodStatusLabel").textContent = appState.shopSettings.isCodEnabled ? "เปิดใช้งาน COD" : "ปิด COD";
+  document.getElementById("adminLocationStatusLabel").textContent = appState.shopSettings.isShopLocationEnabled ? "เปิดใช้งานปักหมุด" : "ปิดพิกัด (ส่งฟรีทุกรายการ)";
+}
+
 async function toggleShopMasterSetting() {
   if (!appState.adminSession.isLoggedIn) return;
   appState.shopSettings.isStoreOpen = document.getElementById("adminToggleStoreOpen").checked;
@@ -3340,13 +2843,8 @@ async function toggleShopMasterSetting() {
   const subLocToggle = document.getElementById("adminSubToggleShopLocation");
   if (subLocToggle) subLocToggle.checked = appState.shopSettings.isShopLocationEnabled;
 
-  document.getElementById("adminStoreSaleLabel").textContent = appState.shopSettings.isStoreOpen ? "เปิดขายปกติ" : "ปิดร้านชั่วคราว";
-  document.getElementById("topShopOpenStatus").textContent = appState.shopSettings.isStoreOpen ? "เปิดให้บริการ" : "ปิดรับออเดอร์ชั่วคราว";
-  document.getElementById("adminCodStatusLabel").textContent = appState.shopSettings.isCodEnabled ? "เปิดใช้งาน COD" : "ปิด COD";
-  document.getElementById("adminLocationStatusLabel").textContent = appState.shopSettings.isShopLocationEnabled ? "เปิดใช้งานปักหมุด" : "ปิดพิกัด (ส่งฟรีทุกรายการ)";
-
+  renderShopSettingLabels();
   saveStateToStorage(true);
-  await syncShopSettingsTableRealtime();
   updateCartSummary();
   renderProducts();
 }
@@ -3358,11 +2856,11 @@ function renderAdminAllTables() {
   if (prodTbody) {
     prodTbody.innerHTML = appState.products.map(p => `
       <tr>
-        <td><img src="${p.imageUrl}" style="width:44px;height:54px;object-fit:cover;border-radius:6px;"></td>
-        <td class="fw-semibold">${p.name}</td>
-        <td><span class="badge bg-info-subtle text-info-emphasis">${p.category}</span></td>
+        <td><img src="${storeImageSrc(p.imageUrl)}" style="width:44px;height:54px;object-fit:cover;border-radius:6px;"></td>
+        <td class="fw-semibold">${escapeStoreHtml(p.name)}</td>
+        <td><span class="badge bg-info-subtle text-info-emphasis">${escapeStoreHtml(p.category)}</span></td>
         <td class="text-end fw-bold">฿${p.price.toLocaleString()}</td>
-        <td>${p.unitType} (${p.unitLabel})</td>
+        <td>${escapeStoreHtml(p.unitType)} (${escapeStoreHtml(p.unitLabel)})</td>
         <td>${p.isReturnable ? 'คืนได้' : 'คืนไม่ได้'}</td>
         <td>${p.isOutOfStock ? '<span class="badge bg-danger">หมด</span>' : '<span class="badge bg-success">พร้อมขาย</span>'}</td>
         <td class="text-end">
@@ -3446,7 +2944,6 @@ async function verifyOrderPayment(orderId) {
   }
 
   saveStateToStorage(true);
-  await syncSingleOrderToSupabaseTable(ord);
 
   updateCartSummary();
   renderCustomerOrders();
@@ -3483,7 +2980,6 @@ async function updateOrderShippingStatus(orderId, newStatus) {
 
   pushCustomerNotification(`อัปเดตสถานะ ${ord.orderCode}: ${newStatus}`, `คำสั่งซื้อ ${ord.orderCode} เปลี่ยนสถานะเป็น "${newStatus}"`, "SHIPPING_UPDATE");
   saveStateToStorage(true);
-  await syncSingleOrderToSupabaseTable(ord);
 
   updateCartSummary();
   renderCustomerOrders();
@@ -3492,253 +2988,11 @@ async function updateOrderShippingStatus(orderId, newStatus) {
 }
 
 /********************************************************************
- * 16. การเชื่อมต่อ Supabase อัตโนมัติทันทีเมื่อเปิด Web App & Realtime Sync
+ * 16. Helpers
  ********************************************************************/
-async function syncShopSettingsTableRealtime() {
-  if (!isSupabaseConnected || !supabaseClient) return;
-  try {
-    await supabaseClient.from("shop_settings").upsert({
-      id: 1,
-      is_store_open: appState.shopSettings.isStoreOpen,
-      is_cod_enabled: appState.shopSettings.isCodEnabled,
-      is_alcohol_enabled: appState.shopSettings.isAlcoholEnabled,
-      is_legal_alcohol_holiday: appState.shopSettings.isLegalAlcoholHoliday,
-      is_shop_location_enabled: appState.shopSettings.isShopLocationEnabled !== false,
-      shop_lat: Number(appState.shopSettings.shopLat) || DEFAULT_SHOP_COORDS.lat,
-      shop_lng: Number(appState.shopSettings.shopLng) || DEFAULT_SHOP_COORDS.lng,
-      disabled_rounds: appState.shopSettings.disabledRounds || [],
-      updated_at: new Date().toISOString()
-    }, { onConflict: "id" });
-  } catch (err) {
-    console.warn("shop_settings sync skipped:", err.message);
-  }
-}
-
-function setupSupabaseRealtimeSubscriptions() {
-  if (!supabaseClient) return;
-  if (supabaseRealtimeChannel) {
-    supabaseClient.removeChannel(supabaseRealtimeChannel);
-  }
-
-  supabaseRealtimeChannel = supabaseClient
-    .channel("dues-shop-realtime-all")
-    .on("postgres_changes", { event: "*", schema: "public", table: "dues_orders" }, payload => {
-      const row = payload.new;
-      if (!row || !row.id) return;
-      const idx = appState.orders.findIndex(o => o.id === row.id);
-      if (idx > -1) {
-        const ord = appState.orders[idx];
-        const oldStatus = ord.shippingStatus;
-        const oldPay = ord.paymentStatus;
-        ord.shippingStatus = row.shipping_status;
-        ord.paymentStatus = row.payment_status;
-        ord.cancelReason = row.cancel_reason;
-
-        if (row.shipping_status === "ยกเลิกคำสั่งซื้อ") {
-          revokeOrderCreditUponCancellation(ord);
-          if (oldStatus !== "ยกเลิกคำสั่งซื้อ") playOrderBellSound();
-        } else if (oldPay !== "ชำระแล้ว" && row.payment_status === "ชำระแล้ว") {
-          grantOrderCreditUponManagerVerification(ord);
-        }
-      } else if (payload.eventType === "INSERT") {
-        appState.orders.unshift({
-          id: row.id,
-          orderCode: row.order_code,
-          memberUsername: row.member_username,
-          earnedCredit: Number(row.earned_credit) || (row.member_username ? 2 : 1),
-          creditAwarded: row.payment_status === "ชำระแล้ว" && row.shipping_status !== "ยกเลิกคำสั่งซื้อ",
-          recipientName: row.recipient_name,
-          recipientPhone: row.recipient_phone,
-          shippingAddress: row.shipping_address,
-          deliveryMethod: row.delivery_method,
-          orderRound: row.order_round,
-          lat: row.latitude,
-          lng: row.longitude,
-          distanceKm: row.distance_km,
-          shippingFee: Number(row.shipping_fee) || 0,
-          subtotal: Number(row.subtotal) || 0,
-          creditDiscount: Number(row.credit_discount) || 0,
-          netTotal: Number(row.net_total) || 0,
-          paymentMethod: row.payment_method,
-          paymentStatus: row.payment_status,
-          shippingStatus: row.shipping_status,
-          items: Array.isArray(row.items) ? row.items : [],
-          createdAt: row.created_at
-        });
-        playOrderBellSound();
-      }
-      saveStateToStorage(false);
-      updateCartSummary();
-      renderCustomerOrders();
-      renderMemberSystemUI();
-      renderAdminAllTables();
-    })
-    .on("postgres_changes", { event: "*", schema: "public", table: "shop_settings" }, payload => {
-      const s = payload.new;
-      if (!s) return;
-      appState.shopSettings.isStoreOpen = s.is_store_open;
-      appState.shopSettings.isCodEnabled = s.is_cod_enabled;
-      appState.shopSettings.isShopLocationEnabled = s.is_shop_location_enabled;
-      if (s.shop_lat) appState.shopSettings.shopLat = Number(s.shop_lat);
-      if (s.shop_lng) appState.shopSettings.shopLng = Number(s.shop_lng);
-      if (Array.isArray(s.disabled_rounds)) appState.shopSettings.disabledRounds = s.disabled_rounds;
-
-      saveStateToStorage(false);
-      renderOrderRoundsRealtime(new Date());
-      renderSelfContainedMapCanvas();
-      updateCartSummary();
-      if (appState.adminSession.isLoggedIn) updateAdminAuthUI();
-    })
-    .on("postgres_changes", { event: "*", schema: "public", table: "dues_shop_cloud_sync" }, () => {
-      pullStateFromSupabaseCloud(false);
-    })
-    .subscribe();
-}
-
-function updateSupabaseStatusBadges(connected) {
-  const topBadge = document.getElementById("supabaseStatusBadge");
-  const adminBadge = document.getElementById("adminSupabaseCurrentStateBadge");
-  if (connected) {
-    if (topBadge) {
-      topBadge.className = "badge bg-light text-dark";
-      topBadge.innerHTML = `<i class="fa-solid fa-cloud text-success me-1"></i>Supabase Realtime Connected`;
-    }
-    if (adminBadge) {
-      adminBadge.className = "badge bg-success px-3 py-2";
-      adminBadge.textContent = "Supabase Realtime Connected";
-    }
-  } else {
-    if (topBadge) {
-      topBadge.className = "badge bg-light text-dark";
-      topBadge.innerHTML = `<i class="fa-solid fa-database text-warning me-1"></i>Local Sync Mode`;
-    }
-    if (adminBadge) {
-      adminBadge.className = "badge bg-secondary px-3 py-2";
-      adminBadge.textContent = "Disconnected (Local Mode)";
-    }
-  }
-}
-
-function connectSupabaseFromAdminPanel() {
-  const url = document.getElementById("adminSupabaseUrlInput")?.value.trim();
-  const key = document.getElementById("adminSupabaseKeyInput")?.value.trim();
-  if (!url || !key) {
-    Swal.fire("ข้อมูลไม่ครบถ้วน", "กรุณากรอก Supabase Project URL และ Anon Key", "warning");
-    return;
-  }
-  if (window.supabase) {
-    supabaseClient = window.supabase.createClient(url, key);
-    isSupabaseConnected = true;
-    localStorage.setItem(SUPABASE_CONFIG_STORAGE_KEY, JSON.stringify({ url, anonKey: key, storeId: "dues_shop_main" }));
-    updateSupabaseStatusBadges(true);
-    setupSupabaseRealtimeSubscriptions();
-    pullStateFromSupabaseCloud(false);
-    Swal.fire("เชื่อมต่อ Supabase Realtime สำเร็จ!", "", "success");
-  }
-}
-
-async function pushAllStateToSupabaseCloud(showAlert = false) {
-  if (!isSupabaseConnected || !supabaseClient) return;
-  try {
-    await supabaseClient.from("dues_shop_cloud_sync").upsert({
-      store_id: "dues_shop_main",
-      app_payload: appState,
-      updated_at: new Date().toISOString()
-    }, { onConflict: "store_id" });
-    if (showAlert) Swal.fire("อัปโหลดข้อมูลสำเร็จ!", "", "success");
-  } catch (err) {
-    console.warn("Push Sync Error:", err.message);
-  }
-}
-
-async function pullStateFromSupabaseCloud(showAlert = false) {
-  if (!isSupabaseConnected || !supabaseClient || isPullingFromCloud) return;
-  isPullingFromCloud = true;
-  try {
-    const { data, error } = await supabaseClient.from("dues_shop_cloud_sync").select("app_payload").eq("store_id", "dues_shop_main").single();
-    isPullingFromCloud = false;
-    if (!error && data?.app_payload) {
-      const preservedAdmin = appState.adminSession;
-      const preservedMemberUsername = appState.currentMember ? appState.currentMember.username : null;
-
-      appState = {
-        ...appState,
-        ...data.app_payload,
-        adminSession: preservedAdmin
-      };
-
-      if (preservedMemberUsername) {
-        const refreshedMember = appState.members.find(m => m.username === preservedMemberUsername);
-        if (refreshedMember) {
-          appState.currentMember = refreshedMember;
-          appState.customerCredits = Number(refreshedMember.credits) || 0;
-        }
-      }
-
-      saveStateToStorage(false);
-      renderPromotionsBanner();
-      renderCategoryChips();
-      renderProducts();
-      renderOrderRoundsRealtime(new Date());
-      renderSelfContainedMapCanvas();
-      updateCartSummary();
-      renderCustomerOrders();
-      renderMemberSystemUI();
-      renderAdminAllTables();
-      if (showAlert) Swal.fire("ดึงข้อมูลล่าสุดสำเร็จ!", "", "success");
-    }
-  } catch (err) {
-    isPullingFromCloud = false;
-  }
-}
-
-function disconnectSupabaseCloud() {
-  if (supabaseClient && supabaseRealtimeChannel) supabaseClient.removeChannel(supabaseRealtimeChannel);
-  supabaseClient = null;
-  isSupabaseConnected = false;
-  localStorage.removeItem(SUPABASE_CONFIG_STORAGE_KEY);
-  updateSupabaseStatusBadges(false);
-}
-
-// เชื่อมต่อระบบกับ Supabase อัตโนมัติทันทีเมื่อเปิด Web App
-function autoConnectSupabaseOnStartup() {
-  try {
-    let url = DEFAULT_SUPABASE_URL;
-    let anonKey = DEFAULT_SUPABASE_ANON_KEY;
-
-    const savedConfig = localStorage.getItem(SUPABASE_CONFIG_STORAGE_KEY);
-    if (savedConfig) {
-      const parsed = JSON.parse(savedConfig);
-      if (parsed?.url) url = parsed.url;
-      if (parsed?.anonKey) anonKey = parsed.anonKey;
-    } else {
-      localStorage.setItem(SUPABASE_CONFIG_STORAGE_KEY, JSON.stringify({
-        url: DEFAULT_SUPABASE_URL,
-        anonKey: DEFAULT_SUPABASE_ANON_KEY,
-        storeId: "dues_shop_main"
-      }));
-    }
-
-    const urlInput = document.getElementById("adminSupabaseUrlInput");
-    const keyInput = document.getElementById("adminSupabaseKeyInput");
-    if (urlInput) urlInput.value = url;
-    if (keyInput) keyInput.value = anonKey;
-
-    if (url && anonKey && window.supabase) {
-      supabaseClient = window.supabase.createClient(url, anonKey);
-      isSupabaseConnected = true;
-      updateSupabaseStatusBadges(true);
-      setupSupabaseRealtimeSubscriptions();
-      pullStateFromSupabaseCloud(false);
-    }
-  } catch (e) {
-    console.warn("Auto-connect Supabase error:", e);
-  }
-}
 
 // Helper Functions
 function switchTab(tabId) {
-  if (tabId === "tabArchitecture" && !appState.adminSession.isLoggedIn) { openAdminLoginModal(); return; }
   document.querySelectorAll(".tab-section").forEach(sec => sec.classList.toggle("d-none", sec.id !== tabId));
   document.querySelectorAll("#mainNavTabs .nav-link").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId));
   if (tabId === "tabCart") { initInteractiveMap(); updateCartSummary(); }
@@ -3768,7 +3022,7 @@ function openCategoryModal() {
 }
 function openProductModal(editId = "") {
   if (!appState.adminSession.isLoggedIn) { openAdminLoginModal(); return; }
-  document.getElementById("prodCategoryInput").innerHTML = appState.categories.map(c => `<option value="${c.name}">${c.group} - ${c.name}</option>`).join("");
+  document.getElementById("prodCategoryInput").innerHTML = appState.categories.map(c => `<option value="${escapeStoreHtml(c.name)}">${escapeStoreHtml(c.group)} - ${escapeStoreHtml(c.name)}</option>`).join("");
   document.getElementById("editProductId").value = editId;
   if (editId) {
     const p = appState.products.find(x => x.id === editId);
@@ -3825,7 +3079,7 @@ function saveProductFromModal() {
 function deleteProductByAdmin(prodId) { appState.products = appState.products.filter(x => x.id !== prodId); saveStateToStorage(true); renderProducts(); renderAdminAllTables(); }
 function renderPromotionsBanner() {
   const grid = document.getElementById("storePromotionsGrid");
-  if (grid) grid.innerHTML = appState.promotions.map(p => `<div class="col-md-6"><div class="promo-announcement-card"><span class="badge bg-warning text-dark mb-1">${p.badge}</span><div class="fw-bold">${p.title}</div><div class="small text-secondary">${p.description}</div></div></div>`).join("");
+  if (grid) grid.innerHTML = appState.promotions.map(p => `<div class="col-md-6"><div class="promo-announcement-card"><span class="badge bg-warning text-dark mb-1">${escapeStoreHtml(p.badge)}</span><div class="fw-bold">${escapeStoreHtml(p.title)}</div><div class="small text-secondary">${escapeStoreHtml(p.description)}</div></div></div>`).join("");
 }
 function addAdminPromotionAnnouncement() {
   const title = document.getElementById("adminPromoTitleInput").value.trim();
@@ -3985,32 +3239,10 @@ function renderPdfReportPreview() {
   tbody.innerHTML = filtered.map(o => `<tr><td>${o.orderCode}</td><td>${o.orderRound}</td><td>${o.recipientName}</td><td>${o.recipientPhone}</td><td>${o.shippingAddress}</td><td>${(o.items || []).map(i => i.name).join(", ")}</td><td class="text-end">฿${Number(o.netTotal || 0).toFixed(2)}</td><td>${o.paymentStatus}</td></tr>`).join("");
 }
 function exportOrderReportPDF() { renderPdfReportPreview(); window.print(); }
-function copyFullSqlScript() {
-  const sqlEl = document.getElementById("fullSqlScriptBlock");
-  if (!sqlEl) return;
-  const sqlText = sqlEl.textContent || sqlEl.innerText;
-  navigator.clipboard.writeText(sqlText).then(() => {
-    Swal.fire({
-      toast: true,
-      position: "top-end",
-      icon: "success",
-      title: "คัดลอกโค้ด SQL เรียบร้อยแล้ว นำไปวางใน Supabase SQL Editor ได้ทันที",
-      showConfirmButton: false,
-      timer: 2500
-    });
-  }).catch(() => {
-    const range = document.createRange();
-    range.selectNode(sqlEl);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    document.execCommand("copy");
-    window.getSelection().removeAllRanges();
-    Swal.fire("คัดลอกโค้ด SQL สำเร็จ", "นำไปวางใน Supabase SQL Editor ได้ทันที", "success");
-  });
-}
 
 window.addEventListener("DOMContentLoaded", () => {
   loadStateFromStorage();
+  startSharedStore();
   updateRealtimeClockAndRounds();
   setInterval(updateRealtimeClockAndRounds, 1000);
   renderPromotionsBanner();
@@ -4026,9 +3258,8 @@ window.addEventListener("DOMContentLoaded", () => {
   renderNotifications();
   updateReturnFeeCalculator();
   updateAdminAuthUI();
-  // เชื่อมต่อฐานข้อมูล Supabase อัตโนมัติทันทีเมื่อเปิด Web App
-  autoConnectSupabaseOnStartup();
 });
 </script>
+<script src="/storefront.js"></script>
 </body>
 </html>
